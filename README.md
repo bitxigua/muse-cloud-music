@@ -1,3 +1,22 @@
+# Muse 下载测试分支
+
+这个分支用于测试服务器能否从互联网下载文件并按路径交接，**不下载放屁网音频**。不需要配置上传工具。
+
+```sh
+git clone --depth 1 --branch download-test https://github.com/bitxigua/muse-cloud-music.git muse-download-test
+cd muse-download-test
+python3 scripts/muse.py test-download
+python3 scripts/muse.py test-download --version live
+```
+
+命令从 GitHub 固定提交读取测试目录，按歌名和版本选出一份自制的静音 WAV。只有 HTTPS 获取成功、长度和 SHA-256 一致、第二个进程能按路径打开并读出正确时长时，命令才返回 `probe_passed`。原版 64,044 字节，模拟现场版 32,044 字节。默认自动清除，指定 `--keep` 才保留副本并输出路径。
+
+要独立检查网站可用性，可运行 `python3 scripts/muse.py search --title '晴天' --artist '周杰伦'`。这个命令只查公开曲目。两个来源的结果不能相互替代。
+
+下方原有安装命令指向主版本 v1.0.0，不包含测试命令。
+
+---
+
 # Muse 点歌助手
 
 把“帮我把阿海的《白帆》原版传到网易云音乐云盘”变成一次可核验的文件入库。适合在云服务器运行的 Muse、OpenClaw 和其他支持 `SKILL.md` 与 Python 命令的助手。

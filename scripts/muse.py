@@ -72,6 +72,9 @@ def parse(argv):
     parser = argparse.ArgumentParser(description="Muse 点歌与网易云音乐云盘入库")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("doctor", help="只读检查基础配置")
+    probe = commands.add_parser("test-download", help="从此仓库下载静音样本，独立验证文件交接")
+    probe.add_argument("--version", choices=("studio", "live"), default="studio")
+    probe.add_argument("--keep", action="store_true", help="保留本次测试副本并返回路径")
     commands.add_parser("pending", help="列出尚未核验的任务")
     for action in ("search", "plan", "send"):
         q = commands.add_parser(action)
@@ -97,6 +100,10 @@ def run(args):
         return doctor()
     if args.command == "search":
         return catalog(args.title, args.artist)
+    if args.command == "test-download":
+        from download_probe import probe
+
+        return probe(args.version, args.keep)
     if args.command == "pending":
         return jobs.pending()
     if args.command == "verify":
