@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env*
+.venv/
+*.db*
+*.sqlite*
+*.log
+*.zip
+*.mp3
+*.flac
+*.wav
+*.m4a
+*cookie*
+*.conf
